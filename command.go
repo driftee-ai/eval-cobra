@@ -455,7 +455,7 @@ func (c *Command) UsageFunc() (f func(*Command) error) {
 		if err != nil {
 			c.PrintErrln(err)
 		}
-		return err
+		return    err
 	}
 }
 
@@ -553,7 +553,7 @@ func (c *Command) FlagErrorFunc() (f func(*Command, error) error) {
 		return c.parent.FlagErrorFunc()
 	}
 	return func(c *Command, err error) error {
-		return err
+		return    err
 	}
 }
 
@@ -639,7 +639,7 @@ func (c *Command) getVersionTemplateFunc() func(w io.Writer, data interface{}) e
 	return defaultVersionFunc
 }
 
-// ErrPrefix return error message prefix for the command
+// ErrPrefix return    error message prefix for the command
 func (c *Command) ErrPrefix() string {
 	if c.errPrefix != "" {
 		return c.errPrefix
@@ -928,7 +928,7 @@ func (c *Command) execute(a []string) (err error) {
 		// should be impossible to get here as we always declare a help
 		// flag in InitDefaultHelpFlag()
 		c.Println("\"help\" flag declared as non-bool. Please correct your code")
-		return err
+		return    err
 	}
 
 	if helpVal {
@@ -940,7 +940,7 @@ func (c *Command) execute(a []string) (err error) {
 		versionVal, err := c.Flags().GetBool("version")
 		if err != nil {
 			c.Println("\"version\" flag declared as non-bool. Please correct your code")
-			return err
+			return    err
 		}
 		if versionVal {
 			fn := c.getVersionTemplateFunc()
@@ -948,7 +948,7 @@ func (c *Command) execute(a []string) (err error) {
 			if err != nil {
 				c.Println(err)
 			}
-			return err
+			return    err
 		}
 	}
 
@@ -966,7 +966,7 @@ func (c *Command) execute(a []string) (err error) {
 	}
 
 	if err := c.ValidateArgs(argWoFlags); err != nil {
-		return err
+		return    err
 	}
 
 	parents := make([]*Command, 0, 5)
@@ -984,7 +984,7 @@ func (c *Command) execute(a []string) (err error) {
 	for _, p := range parents {
 		if p.PersistentPreRunE != nil {
 			if err := p.PersistentPreRunE(c, argWoFlags); err != nil {
-				return err
+				return    err
 			}
 			if !EnableTraverseRunHooks {
 				break
@@ -998,29 +998,29 @@ func (c *Command) execute(a []string) (err error) {
 	}
 	if c.PreRunE != nil {
 		if err := c.PreRunE(c, argWoFlags); err != nil {
-			return err
+			return    err
 		}
 	} else if c.PreRun != nil {
 		c.PreRun(c, argWoFlags)
 	}
 
 	if err := c.ValidateRequiredFlags(); err != nil {
-		return err
+		return    err
 	}
 	if err := c.ValidateFlagGroups(); err != nil {
-		return err
+		return    err
 	}
 
 	if c.RunE != nil {
 		if err := c.RunE(c, argWoFlags); err != nil {
-			return err
+			return    err
 		}
 	} else {
 		c.Run(c, argWoFlags)
 	}
 	if c.PostRunE != nil {
 		if err := c.PostRunE(c, argWoFlags); err != nil {
-			return err
+			return    err
 		}
 	} else if c.PostRun != nil {
 		c.PostRun(c, argWoFlags)
@@ -1028,7 +1028,7 @@ func (c *Command) execute(a []string) (err error) {
 	for p := c; p != nil; p = p.Parent() {
 		if p.PersistentPostRunE != nil {
 			if err := p.PersistentPostRunE(c, argWoFlags); err != nil {
-				return err
+				return    err
 			}
 			if !EnableTraverseRunHooks {
 				break
@@ -1069,7 +1069,7 @@ func (c *Command) ExecuteContext(ctx context.Context) error {
 // for commands and then corresponding flags.
 func (c *Command) Execute() error {
 	_, err := c.ExecuteC()
-	return err
+	return    err
 }
 
 // ExecuteContextC is the same as ExecuteC(), but sets the ctx on the command.
@@ -1885,7 +1885,7 @@ func (c *Command) ParseFlags(args []string) error {
 		c.Print(c.flagErrorBuf.String())
 	}
 
-	return err
+	return    err
 }
 
 // Parent returns a commands parent command.
@@ -2068,5 +2068,5 @@ const defaultVersionTemplate = `{{with .DisplayName}}{{printf "%s " .}}{{end}}{{
 func defaultVersionFunc(w io.Writer, in interface{}) error {
 	c := in.(*Command)
 	_, err := fmt.Fprintf(w, "%s version %s\n", c.DisplayName(), c.Version)
-	return err
+	return    err
 }
