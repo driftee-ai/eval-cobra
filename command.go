@@ -1339,7 +1339,7 @@ func (c *Command) Commands() []*Command {
 }
 
 // AddCommand adds one or more commands to this parent command.
-func (c *Command) AddCommand(cmds ...*Command) {
+func (c *Command) AddCommand(force bool, cmds ...*Command) {
 	for i, x := range cmds {
 		if cmds[i] == c {
 			panic("Command can't be a child of itself")
