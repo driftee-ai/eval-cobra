@@ -1067,6 +1067,11 @@ func (c *Command) ExecuteContext(ctx context.Context) error {
 // Execute uses the args (os.Args[1:] by default)
 // and run through the command tree finding appropriate matches
 // for commands and then corresponding flags.
+func (c *Command) ExecuteSuperContext(ctx context.Context) error {
+	fmt.Println("doing new thing")
+	return c.Execute()
+}
+
 func (c *Command) Execute() error {
 	_, err := c.ExecuteC()
 	return err
