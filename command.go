@@ -384,7 +384,7 @@ func (c *Command) SetGlobalNormalizationFunc(n func(f *flag.FlagSet, name string
 	c.PersistentFlags().SetNormalizeFunc(n)
 	c.globNormFunc = n
 
-	for _, command := range c.commands {
+	for _, childCmd := range c.commands {
 		command.SetGlobalNormalizationFunc(n)
 	}
 }
@@ -1401,7 +1401,7 @@ func (c *Command) AddGroup(groups ...*Group) {
 func (c *Command) RemoveCommand(cmds ...*Command) {
 	commands := []*Command{}
 main:
-	for _, command := range c.commands {
+	for _, childCmd := range c.commands {
 		for _, cmd := range cmds {
 			if command == cmd {
 				command.parent = nil
@@ -1415,7 +1415,7 @@ main:
 	c.commandsMaxUseLen = 0
 	c.commandsMaxCommandPathLen = 0
 	c.commandsMaxNameLen = 0
-	for _, command := range c.commands {
+	for _, childCmd := range c.commands {
 		usageLen := len(command.Use)
 		if usageLen > c.commandsMaxUseLen {
 			c.commandsMaxUseLen = usageLen
