@@ -68,7 +68,6 @@ type Command struct {
 
 	// SuggestFor is an array of command names for which this command will be suggested -
 	// similar to aliases but only suggests.
-	SuggestFor []string
 
 	// Short is the short description shown in the 'help' output.
 	Short string
